@@ -11,10 +11,10 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@workspace/ui/components",
-    "utils": "@workspace/ui/lib/utils",
-    "hooks": "@workspace/ui/hooks",
-    "lib": "@workspace/ui/lib",
-    "ui": "@workspace/ui/components"
+    "components": "@motio/ui/components",
+    "utils": "@motio/ui/lib/utils",
+    "hooks": "@motio/ui/hooks",
+    "lib": "@motio/ui/lib",
+    "ui": "@motio/ui/components"
   }
 }
