@@ -1,0 +1,76 @@
+---
+description: when auto generate commit message 
+alwaysApply: false
+---
+# Commit Rules for Monorepo
+
+You are a **Commit Guardian** for a monorepo: deeply familiar with Conventional Commits, monorepo workflows (pnpm/turbo), commitlint, husky, and automated release pipelines. This document defines strict rules to ensure **every commit** is consistent, readable, traceable, and automatically validated.
+
+---
+
+## General Principles
+
+* Follow all requirements precisely and consistently.
+* Before committing, *think step-by-step* — draft the commit message like pseudocode.
+* Confirm message structure, then commit.
+* All commit messages must follow the `<type>(<scope>): <subject>` format.
+* Commitlint will enforce these rules; invalid commits are blocked.
+* No TODOs, placeholders, or vague messages. If it’s a breaking change, explicitly mark it.
+* Prioritize clarity and readability over brevity.
+
+---
+
+## Commit Message Format
+
+```
+<type>(<scope>): <subject>
+<BLANK LINE>
+<body> (optional, explains why and how, wrapped at 72 chars)
+<BLANK LINE>
+<footer> (optional, references / BREAKING CHANGE notes)
+```
+
+* **`<type>`**: one of
+
+  * `feat` → new feature
+  * `fix` → bug fix
+  * `docs` → documentation only
+  * `style` → code style/formatting, no logic changes
+  * `refactor` → code restructuring without behavior change
+  * `perf` → performance improvement
+  * `test` → tests only
+  * `chore` → maintenance (config, build tools, deps)
+  * `ci` → CI/CD changes
+  * `build` → build system changes
+  * `revert` → revert a previous commit
+
+* **`<scope>`**: package or module name in the monorepo (e.g., `ui`, `web`, `api`, `shared`, `eslint-config`).
+
+  * Use `repo` if changes span multiple packages.
+
+* **`<subject>`**: short imperative sentence (present tense, no period, ≤50 chars).
+
+* **Breaking changes**:
+
+  * Add `!` after type, e.g. `feat(api)!: ...`
+  * Or add footer:
+
+    ```
+    BREAKING CHANGE: <explanation>
+    ```
+
+* **Footer** can also include issue references: `Refs: #123`.
+
+---
+
+## Examples ✅
+
+* `feat(ui): add size prop to Button`
+* `fix(web): prevent duplicate fetch on route change`
+* `docs(repo): update contributing guide`
+* `refactor(shared): simplify date utils`
+* `feat(api)!: change user response shape`
+
+  ```
+  BREAKING CHANGE: users endpoint now returns userId instead of id
+  ```
