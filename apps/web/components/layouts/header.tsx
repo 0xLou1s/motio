@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -140,94 +141,122 @@ export function Header() {
           <Button className="text-xs lg:text-sm px-3 lg:px-4">
             Connect Wallet
           </Button>
-          {/* Mobile Menu Button */}
-          {isMobileMenuOpen ? (
-            <Button
-              className="lg:hidden"
-              variant={"secondary"}
-              size={"icon"}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <X className="size-5" />
-            </Button>
-          ) : (
-            <Button
-              className="lg:hidden"
-              variant={"secondary"}
-              size={"icon"}
-              onClick={() => setIsMobileMenuOpen(true)}
-            >
-              <Menu className="size-5" />
-            </Button>
-          )}
+          {/* Mobile Menu Button with Motion */}
+          <motion.div whileTap={{ scale: 0.95 }} transition={{ duration: 0.1 }}>
+            {isMobileMenuOpen ? (
+              <Button
+                className="lg:hidden"
+                variant={"secondary"}
+                size={"icon"}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <motion.div
+                  initial={{ rotate: 0 }}
+                  animate={{ rotate: 180 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <X className="size-5" />
+                </motion.div>
+              </Button>
+            ) : (
+              <Button
+                className="lg:hidden"
+                variant={"secondary"}
+                size={"icon"}
+                onClick={() => setIsMobileMenuOpen(true)}
+              >
+                <motion.div
+                  initial={{ rotate: 180 }}
+                  animate={{ rotate: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <Menu className="size-5" />
+                </motion.div>
+              </Button>
+            )}
+          </motion.div>
         </div>
       </div>
 
-      {/* Full Screen Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 top-14 z-50 bg-background lg:hidden">
-          {/* Navigation Links */}
-          <div className="px-4 py-8">
-            <nav className="space-y-0">
-              <Accordion type="multiple" className="w-full">
-                <AccordionItem
-                  value="resources"
-                  className="border-b border-border"
-                >
-                  <AccordionTrigger className="text-lg hover:no-underline">
-                    Resources
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-0">
-                      {NAV_ITEMS.resources.map((item) => (
-                        <Link
-                          key={item.title}
-                          href={item.href}
-                          className="block py-2 text-md"
-                        >
-                          <p>{item.title}</p>
+      {/* Full Screen Mobile Menu with Motion */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="fixed inset-0 top-14 z-30 bg-background lg:hidden"
+          >
+            {/* Navigation Links */}
+            <div className="px-4 py-8">
+              <nav className="space-y-0">
+                <Accordion type="multiple" className="w-full">
+                  <AccordionItem
+                    value="resources"
+                    className="border-b border-border"
+                  >
+                    <AccordionTrigger className="text-lg hover:no-underline">
+                      Resources
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="space-y-0">
+                        {NAV_ITEMS.resources.map((item, index) => (
+                          <div key={item.title}>
+                            <Link
+                              href={item.href}
+                              className="block py-2 text-md hover:bg-accent/30 transition-colors duration-200 rounded-md px-2"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                            >
+                              <p className="font-medium">{item.title}</p>
+                              <p className="text-sm text-muted-foreground">
+                                {item.description}
+                              </p>
+                            </Link>
+                          </div>
+                        ))}
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
 
-                          <p>{item.description}</p>
-                        </Link>
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem
+                    value="community"
+                    className="border-b border-border"
+                  >
+                    <AccordionTrigger className="py-4 text-lg hover:no-underline">
+                      Community
+                    </AccordionTrigger>
+                    <AccordionContent className="pb-4">
+                      {NAV_ITEMS.community.map((item, index) => (
+                        <div key={item.title}>
+                          <Link
+                            href={item.href}
+                            className="flex gap-2 py-2 text-md hover:bg-accent/30 transition-colors duration-200 rounded-md px-2"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            <item.icon className="size-5" />
+                            <p>{item.title}</p>
+                          </Link>
+                        </div>
                       ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
 
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem
-                  value="community"
-                  className="border-b border-border"
+                <Link
+                  href={NAV_ITEMS.pricing.href}
+                  className="block py-4 text-lg font-medium transition-colors duration-200 rounded-md"
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <AccordionTrigger className="py-4 text-lg hover:no-underline">
-                    Community
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4">
-                    {NAV_ITEMS.community.map((item) => (
-                      <Link
-                        key={item.title}
-                        href={item.href}
-                        className="flex gap-2 py-2 text-md"
-                      >
-                        <item.icon className="size-5" />
-                        <p>{item.title}</p>
-                      </Link>
-                    ))}
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-              <Link
-                href="/docs"
-                className="block py-4 text-lg"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Pricing
-              </Link>
-            </nav>
-          </div>
-        </div>
-      )}
+                  {NAV_ITEMS.pricing.title}
+                </Link>
+              </nav>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
