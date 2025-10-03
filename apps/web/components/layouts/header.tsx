@@ -22,6 +22,37 @@ import Logo from "@motio/ui/components/logo";
 import GithubIcon from "@motio/ui/components/icons/github";
 import { Button } from "@motio/ui/components/button";
 
+const NAV_ITEMS = {
+  resources: [
+    {
+      title: "Docs",
+      href: "/docs",
+      description: "Explore our documentation",
+    },
+    {
+      title: "Blogs",
+      href: "/blogs",
+      description: "Read our laest insights",
+    },
+    {
+      title: "Changelogs",
+      href: "/changelogs",
+      description: "View our changelogs",
+    },
+  ],
+  community: [
+    {
+      title: "Github",
+      icon: GithubIcon,
+      href: "#",
+    },
+  ],
+  pricing: {
+    title: "Pricing",
+    href: "/pricing",
+  },
+};
+
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
@@ -53,15 +84,15 @@ export function Header() {
                         </a>
                       </NavigationMenuLink>
                     </li>
-                    <ListItem href="/docs" title="Docs">
-                      Explore our documentation
-                    </ListItem>
-                    <ListItem href="/blogs" title="Blogs">
-                      Read our laest insights
-                    </ListItem>
-                    <ListItem href="/changelogs" title="Changelogs">
-                      View our changelogs
-                    </ListItem>
+                    {NAV_ITEMS.resources.map((item) => (
+                      <ListItem
+                        key={item.title}
+                        href={item.href}
+                        title={item.title}
+                      >
+                        {item.description}
+                      </ListItem>
+                    ))}
                   </ul>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -70,14 +101,19 @@ export function Header() {
                 <NavigationMenuTrigger>Community</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[200px] gap-4">
-                    <li>
-                      <NavigationMenuLink asChild>
-                        <Link href="#" className="flex-row items-center gap-2">
-                          <GithubIcon />
-                          Github
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
+                    {NAV_ITEMS.community.map((item) => (
+                      <li key={item.title}>
+                        <NavigationMenuLink asChild>
+                          <Link
+                            href="#"
+                            className="flex-row items-center gap-2"
+                          >
+                            <GithubIcon />
+                            Github
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
                   </ul>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -87,7 +123,9 @@ export function Header() {
                   asChild
                   className={navigationMenuTriggerStyle()}
                 >
-                  <Link href="/docs">Pricing</Link>
+                  <Link href={NAV_ITEMS.pricing.href}>
+                    {NAV_ITEMS.pricing.title}
+                  </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
@@ -141,33 +179,17 @@ export function Header() {
                   </AccordionTrigger>
                   <AccordionContent>
                     <div className="space-y-0">
-                      <div className="border-b border-border/50">
+                      {NAV_ITEMS.resources.map((item) => (
                         <Link
-                          href="/docs"
-                          className="block py-3 hover:bg-accent/30 transition-colors duration-200"
-                          onClick={() => setIsMobileMenuOpen(false)}
+                          key={item.title}
+                          href={item.href}
+                          className="block py-2 text-md"
                         >
-                          Docs
+                          <p>{item.title}</p>
+
+                          <p>{item.description}</p>
                         </Link>
-                      </div>
-                      <div className="border-b border-border/50">
-                        <Link
-                          href="/docs/installation"
-                          className="block py-3 hover:bg-accent/30 transition-colors duration-200"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          Blogs
-                        </Link>
-                      </div>
-                      <div className="border-b border-border/50">
-                        <Link
-                          href="/docs/primitives/Changelogs"
-                          className="block py-3 hover:bg-accent/30 transition-colors duration-200"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          Typography
-                        </Link>
-                      </div>
+                      ))}
                     </div>
                   </AccordionContent>
                 </AccordionItem>
@@ -182,10 +204,16 @@ export function Header() {
                     Community
                   </AccordionTrigger>
                   <AccordionContent className="pb-4">
-                    <Link href="#" className="flex h-14 items-center gap-2">
-                      <GithubIcon className="size-5" />
-                      Github
-                    </Link>
+                    {NAV_ITEMS.community.map((item) => (
+                      <Link
+                        key={item.title}
+                        href={item.href}
+                        className="flex gap-2 py-2 text-md"
+                      >
+                        <item.icon className="size-5" />
+                        <p>{item.title}</p>
+                      </Link>
+                    ))}
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -203,7 +231,6 @@ export function Header() {
     </>
   );
 }
-
 function ListItem({
   title,
   children,
