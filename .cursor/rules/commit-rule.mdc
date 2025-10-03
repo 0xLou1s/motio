@@ -1,6 +1,5 @@
 ---
-description: when auto generate commit message 
-alwaysApply: false
+alwaysApply: true
 ---
 # Commit Rules for Monorepo
 
