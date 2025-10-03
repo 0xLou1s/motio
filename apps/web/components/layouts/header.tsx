@@ -59,122 +59,127 @@ export function Header() {
 
   return (
     <>
-      <div className="flex items-center justify-between h-16 px-4 w-full max-w-7xl mx-auto fixed top-0 left-0 right-0 z-50">
-        <div className="flex items-center gap-4 lg:gap-20">
-          <div className="dark">
-            <Logo />
-          </div>
+      <div className="border-b">
+        <div className="flex items-center justify-between h-16 px-2 w-full max-w-7xl mx-auto z-50">
+          <div className="flex items-center gap-4 lg:gap-20">
+            <div className="dark">
+              <Logo />
+            </div>
 
-          {/* Desktop Navigation - lg and above */}
-          <NavigationMenu viewport={false} className="hidden lg:flex">
-            <NavigationMenuList>
-              {/* Resources */}
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                    <li className="row-span-3">
-                      <NavigationMenuLink asChild>
-                        <a
-                          className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-6 no-underline outline-hidden select-none focus:shadow-md"
-                          href="/"
-                        >
-                          <div className="mt-4 mb-2 text-lg font-medium">
-                            Motio
-                          </div>
-                        </a>
-                      </NavigationMenuLink>
-                    </li>
-                    {NAV_ITEMS.resources.map((item) => (
-                      <ListItem
-                        key={item.title}
-                        href={item.href}
-                        title={item.title}
-                      >
-                        {item.description}
-                      </ListItem>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-              {/* Community */}
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>Community</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[200px] gap-4">
-                    {NAV_ITEMS.community.map((item) => (
-                      <li key={item.title}>
+            {/* Desktop Navigation - lg and above */}
+            <NavigationMenu viewport={false} className="hidden lg:flex">
+              <NavigationMenuList>
+                {/* Resources */}
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                      <li className="row-span-3">
                         <NavigationMenuLink asChild>
-                          <Link
-                            href="#"
-                            className="flex-row items-center gap-2"
+                          <a
+                            className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-6 no-underline outline-hidden select-none focus:shadow-md"
+                            href="/"
                           >
-                            <GithubIcon />
-                            Github
-                          </Link>
+                            <div className="mt-4 mb-2 text-lg font-medium">
+                              Motio
+                            </div>
+                          </a>
                         </NavigationMenuLink>
                       </li>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-              {/* Pricing */}
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  asChild
-                  className={navigationMenuTriggerStyle()}
-                >
-                  <Link href={NAV_ITEMS.pricing.href}>
-                    {NAV_ITEMS.pricing.title}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-        </div>
+                      {NAV_ITEMS.resources.map((item) => (
+                        <ListItem
+                          key={item.title}
+                          href={item.href}
+                          title={item.title}
+                        >
+                          {item.description}
+                        </ListItem>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                {/* Community */}
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Community</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[200px] gap-4">
+                      {NAV_ITEMS.community.map((item) => (
+                        <li key={item.title}>
+                          <NavigationMenuLink asChild>
+                            <Link
+                              href="#"
+                              className="flex-row items-center gap-2"
+                            >
+                              <GithubIcon />
+                              Github
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                {/* Pricing */}
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    asChild
+                    className={navigationMenuTriggerStyle()}
+                  >
+                    <Link href={NAV_ITEMS.pricing.href}>
+                      {NAV_ITEMS.pricing.title}
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
 
-        <div className="flex items-center space-x-2 lg:space-x-4">
-          <Button variant={"ghost"}>
-            <GithubIcon className="size-5" />
-            <p className="hidden sm:block">Star Us</p>
-          </Button>
-          <Button className="text-xs lg:text-sm px-3 lg:px-4">
-            Connect Wallet
-          </Button>
-          {/* Mobile Menu Button with Motion */}
-          <motion.div whileTap={{ scale: 0.95 }} transition={{ duration: 0.1 }}>
-            {isMobileMenuOpen ? (
-              <Button
-                className="lg:hidden"
-                variant={"secondary"}
-                size={"icon"}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <motion.div
-                  initial={{ rotate: 0 }}
-                  animate={{ rotate: 180 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
+          <div className="flex items-center space-x-2 lg:space-x-4">
+            <Button variant={"ghost"} size={"lg"}>
+              <GithubIcon className="size-5" />
+              <p className="hidden sm:block">Star Us</p>
+            </Button>
+            <Button className="text-xs lg:text-sm px-3 lg:px-4" size={"lg"}>
+              Connect Wallet
+            </Button>
+            {/* Mobile Menu Button with Motion */}
+            <motion.div
+              whileTap={{ scale: 0.95 }}
+              transition={{ duration: 0.1 }}
+            >
+              {isMobileMenuOpen ? (
+                <Button
+                  className="lg:hidden"
+                  variant={"secondary"}
+                  size={"icon"}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <X className="size-5" />
-                </motion.div>
-              </Button>
-            ) : (
-              <Button
-                className="lg:hidden"
-                variant={"secondary"}
-                size={"icon"}
-                onClick={() => setIsMobileMenuOpen(true)}
-              >
-                <motion.div
-                  initial={{ rotate: 180 }}
-                  animate={{ rotate: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  <motion.div
+                    initial={{ rotate: 0 }}
+                    animate={{ rotate: 180 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  >
+                    <X className="size-5" />
+                  </motion.div>
+                </Button>
+              ) : (
+                <Button
+                  className="lg:hidden"
+                  variant={"secondary"}
+                  size={"icon"}
+                  onClick={() => setIsMobileMenuOpen(true)}
                 >
-                  <Menu className="size-5" />
-                </motion.div>
-              </Button>
-            )}
-          </motion.div>
+                  <motion.div
+                    initial={{ rotate: 180 }}
+                    animate={{ rotate: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  >
+                    <Menu className="size-5" />
+                  </motion.div>
+                </Button>
+              )}
+            </motion.div>
+          </div>
         </div>
       </div>
 
@@ -247,7 +252,7 @@ export function Header() {
 
                 <Link
                   href={NAV_ITEMS.pricing.href}
-                  className="block py-4 text-lg font-medium transition-colors duration-200 rounded-md"
+                  className="block py-4 text-lg transition-colors duration-200 rounded-md"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {NAV_ITEMS.pricing.title}
