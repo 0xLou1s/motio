@@ -1,15 +1,9 @@
-import { Button } from "@motio/ui/components/button";
-import { cn } from "@motio/ui/lib/utils";
+import { Header } from "@/components/layouts/header";
 
 export default function Page() {
   return (
-    <div className="flex items-center justify-center min-h-svh">
-      <div className="flex flex-col items-center justify-center gap-4">
-        <h1 className="text-2xl font-bold">Hello World</h1>
-        <Button size="sm" className={cn()}>
-          Button
-        </Button>
-      </div>
+    <div className="w-full h-[90rem]] min-h-screen">
+      <Header />
     </div>
   );
 }
