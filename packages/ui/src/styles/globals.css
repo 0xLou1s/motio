@@ -7,6 +7,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -118,10 +119,13 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  :root, .light , .dark {
+    * {
+      @apply border-border outline-ring/50;
+    }
+    body {
+      @apply bg-background text-foreground;
+    }
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+  
 }
