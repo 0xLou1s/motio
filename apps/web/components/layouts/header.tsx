@@ -2,13 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  CircleCheckIcon,
-  CircleHelpIcon,
-  CircleIcon,
-  Menu,
-  X,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -54,27 +48,19 @@ export function Header() {
                           href="/"
                         >
                           <div className="mt-4 mb-2 text-lg font-medium">
-                            shadcn/ui
+                            Motio
                           </div>
-                          <p className="text-muted-foreground text-sm leading-tight">
-                            Beautifully designed components built with Tailwind
-                            CSS.
-                          </p>
                         </a>
                       </NavigationMenuLink>
                     </li>
                     <ListItem href="/docs" title="Docs">
-                      Re-usable components built using Radix UI and Tailwind
-                      CSS.
+                      Explore our documentation
                     </ListItem>
-                    <ListItem href="/docs/installation" title="Blogs">
-                      How to install dependencies and structure your app.
+                    <ListItem href="/blogs" title="Blogs">
+                      Read our laest insights
                     </ListItem>
-                    <ListItem
-                      href="/docs/primitives/Changelogs"
-                      title="Typography"
-                    >
-                      Styles for headings, paragraphs, lists...etc
+                    <ListItem href="/changelogs" title="Changelogs">
+                      View our changelogs
                     </ListItem>
                   </ul>
                 </NavigationMenuContent>
@@ -87,20 +73,8 @@ export function Header() {
                     <li>
                       <NavigationMenuLink asChild>
                         <Link href="#" className="flex-row items-center gap-2">
-                          <CircleHelpIcon />
-                          Backlog
-                        </Link>
-                      </NavigationMenuLink>
-                      <NavigationMenuLink asChild>
-                        <Link href="#" className="flex-row items-center gap-2">
-                          <CircleIcon />
-                          To Do
-                        </Link>
-                      </NavigationMenuLink>
-                      <NavigationMenuLink asChild>
-                        <Link href="#" className="flex-row items-center gap-2">
-                          <CircleCheckIcon />
-                          Done
+                          <GithubIcon />
+                          Github
                         </Link>
                       </NavigationMenuLink>
                     </li>
@@ -132,7 +106,7 @@ export function Header() {
           {isMobileMenuOpen ? (
             <Button
               className="lg:hidden"
-              variant={"ghost"}
+              variant={"secondary"}
               size={"icon"}
               onClick={() => setIsMobileMenuOpen(false)}
             >
@@ -141,7 +115,7 @@ export function Header() {
           ) : (
             <Button
               className="lg:hidden"
-              variant={"ghost"}
+              variant={"secondary"}
               size={"icon"}
               onClick={() => setIsMobileMenuOpen(true)}
             >
@@ -204,42 +178,14 @@ export function Header() {
                   value="community"
                   className="border-b border-border"
                 >
-                  <AccordionTrigger className="py-4 text-lg hover:bg-accent/50 transition-all duration-200 hover:no-underline [&[data-state=open]]:bg-accent/30">
+                  <AccordionTrigger className="py-4 text-lg hover:no-underline">
                     Community
                   </AccordionTrigger>
                   <AccordionContent className="pb-4">
-                    <div className="space-y-0 pl-4">
-                      <div className="border-b border-border/50">
-                        <Link
-                          href="#"
-                          className="flex items-center gap-2 py-3 hover:bg-accent/30 transition-colors duration-200"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          <CircleHelpIcon className="size-4" />
-                          Backlog
-                        </Link>
-                      </div>
-                      <div className="border-b border-border/50">
-                        <Link
-                          href="#"
-                          className="flex items-center gap-2 py-3 hover:bg-accent/30 transition-colors duration-200"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          <CircleIcon className="size-4" />
-                          To Do
-                        </Link>
-                      </div>
-                      <div className="border-b border-border/50">
-                        <Link
-                          href="#"
-                          className="flex items-center gap-2 py-3 hover:bg-accent/30 transition-colors duration-200"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          <CircleCheckIcon className="size-4" />
-                          Done
-                        </Link>
-                      </div>
-                    </div>
+                    <Link href="#" className="flex h-14 items-center gap-2">
+                      <GithubIcon className="size-5" />
+                      Github
+                    </Link>
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
