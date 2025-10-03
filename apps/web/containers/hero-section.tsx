@@ -1,11 +1,12 @@
+import AnimatedShinyText from "@motio/ui/components/animations/animated-shiny-text";
 import { Button } from "@motio/ui/components/button";
 
 export default function HeroSection() {
   return (
     <div className="h-[70vh] flex flex-col items-center justify-center gap-6">
-      <p className="text-xs lg:text-md text-brand">
+      <AnimatedShinyText className="text-xs lg:text-md text-brand">
         Motion without end — data in perpetual flow
-      </p>
+      </AnimatedShinyText>
       <h1 className="text-3xl lg:text-6xl text-center px-2">
         Index and stream blockchain data <br />{" "}
         <span className="text-brand">in continuous motion</span>
